@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - Soft Fashion Palette */
+    --rose: 340 72% 79%;
+    --rose-light: 350 95% 91%;
+    --mint-lightest: 170 53% 96%;
+    --mint-light: 170 42% 84%;
+    --mint: 170 32% 63%;
+    
+    /* Semantic Tokens */
+    --background: 170 53% 96%;
+    --foreground: 340 30% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 340 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 30% 20%;
+
+    --primary: 340 72% 79%;
+    --primary-foreground: 340 30% 15%;
+
+    --secondary: 170 42% 84%;
+    --secondary-foreground: 170 30% 20%;
+
+    --muted: 170 30% 90%;
+    --muted-foreground: 340 20% 45%;
+
+    --accent: 170 32% 63%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 30% 88%;
+    --input: 340 30% 88%;
+    --ring: 340 72% 79%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(350, 95%, 91%) 0%, hsl(170, 53%, 96%) 50%, hsl(170, 42%, 84%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(350, 95%, 97%) 100%);
+    --gradient-button: linear-gradient(135deg, hsl(340, 72%, 79%) 0%, hsl(340, 65%, 70%) 100%);
+    --gradient-mint: linear-gradient(135deg, hsl(170, 42%, 84%) 0%, hsl(170, 32%, 63%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(340 72% 79% / 0.2);
+    --shadow-card: 0 8px 32px -8px hsl(340 30% 20% / 0.1);
+    --shadow-elevated: 0 16px 48px -12px hsl(340 30% 20% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 340 20% 8%;
+    --foreground: 350 95% 91%;
+    --card: 340 20% 12%;
+    --card-foreground: 350 95% 91%;
+    --popover: 340 20% 12%;
+    --popover-foreground: 350 95% 91%;
+    --primary: 340 72% 79%;
+    --primary-foreground: 340 30% 15%;
+    --secondary: 170 32% 25%;
+    --secondary-foreground: 170 42% 84%;
+    --muted: 340 20% 18%;
+    --muted-foreground: 340 20% 65%;
+    --accent: 170 32% 45%;
+    --accent-foreground: 0 0% 100%;
+    --border: 340 20% 20%;
+    --input: 340 20% 20%;
+    --ring: 340 72% 79%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .bg-gradient-button {
+    background: var(--gradient-button);
+  }
+
+  .bg-gradient-mint {
+    background: var(--gradient-mint);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 rounded-2xl shadow-card;
+  }
+
+  .fashion-button {
+    @apply px-8 py-4 rounded-full font-medium transition-all duration-300 ease-out;
+    @apply hover:shadow-elevated hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .fashion-input {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-card/50;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary;
+    @apply transition-all duration-200;
+  }
+}
